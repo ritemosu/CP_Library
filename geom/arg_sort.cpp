@@ -48,6 +48,8 @@ struct P {
         else return cross(a) > 0;
     }
 
+    bool same_dir(const P& a) const { return up() == a.up() && cross(a) == 0; }
+
 };
 
 /**
