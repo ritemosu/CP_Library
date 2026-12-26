@@ -1,3 +1,4 @@
+#pragma once
 /***
  * GitHub Link
  * https://github.com/ritemosu/CP_Library/blob/main/flow/Dinic.cpp
@@ -20,16 +21,17 @@ struct flow {
     int iter[2<<17];
 
     // 定数用のMAX;
-    const long long MAX = 1001001001001;
+    const int MAX = INT_MAX;
 
     /**
      * メソッドの通り辺の情報を追加する
      * 逆辺を追加する時、まず順方向の場合は後にpush_backをするのでG[to].size()で表現できる
      * その逆はすでに追加しているのでG[from].size()-1で表現可能
+     * 有向辺なので、逆辺の容量は0から始める
      */
     void add_edge(int from, int to, int cap) {
-        G[from].push_back((edge) {to, cap, G[to].size()});
-        G[to].push_back((edge) {from, cap, G[from].size()-1});
+        G[from].push_back((edge) {to, cap, (int)G[to].size()});
+        G[to].push_back((edge) {from, 0, (int)G[from].size()-1});
     }
 
     /**
@@ -107,7 +109,7 @@ struct flow {
      * その後にその距離下に置いて最大に量を流せるように探索を続ける
      * 続けられなくなったら終了し、またBFSをしても終点に辿り着けなかった時点で最大値が確定するためそれを返す
      */
-    int max_flow(int s, int t) {
+    long long max_flow(int s, int t) {
         long long flow = 0;
         while(1) {
             bfs(s);

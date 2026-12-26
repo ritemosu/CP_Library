@@ -1,15 +1,15 @@
+#pragma once
 /***
  * GitHub Link
  * https://github.com/ritemosu/CP_Library/blob/main/flow/Ford-Fulkerson.cpp
  * 
  * 計算量(F|E|)の重めの最大フローアルゴリズムです。
+ * ※ 今の中身は、BFSで距離を付けるDinic法（頂点数をコンストラクタで渡すvector版）になっています。
  * 学習用に作ったからあまり使うことはないかも
  * 
  */
 #include <bits/stdc++.h>
 using namespace std;
-using ll = long long;
-#define rep(i, n) for (int i = 0; i < (n); ++i)
 
 struct edge { int to, cap, rev; };
 
@@ -23,7 +23,7 @@ struct Flow {
     vector<int> iter;
 
     // 定数用のMAX;
-    const long long MAX = 1001001001001;
+    const int MAX = INT_MAX;
 
     Flow(int n): G(n),level(n), iter(n) {}
 
@@ -85,7 +85,7 @@ struct Flow {
      * その後にその距離下に置いて最大に量を流せるように探索を続ける
      * 続けられなくなったら終了し、またBFSをしても終点に辿り着けなかった時点で最大値が確定するためそれを返す
      */
-    int max_flow(int s, int t) {
+    long long max_flow(int s, int t) {
         long long flow = 0;
         while(1) {
             bfs(s);
@@ -100,13 +100,3 @@ struct Flow {
 
 };
 
-int main(){
-
-    std::ios_base::sync_with_stdio(false);
-    std::cin.tie(NULL);
-
-    
-
-    return 0;
-
-}

@@ -1,3 +1,4 @@
+#pragma once
 // GitHub Link
 // https://github.com/ritemosu/CP_Library/blob/main/math/Eratosthenes.cpp
 
@@ -38,12 +39,13 @@ struct Sieve {
         }
     }
 
-    // 任意の数の素数判定
+    // n以下の数の素数判定
     bool is_prime(int x) {return f[x];}
 
     /**
      * 素因数分解をする
      * O(\sqrt{x})
+     * x <= n^2 のときだけ正しい（n = 10^6 なら x <= 10^12）
      */
     vector<pair<int,int>> fact(int x) {
         vector<pair<int,int>> ps;
@@ -60,7 +62,7 @@ struct Sieve {
     }
 
     /**
-     * long long用
+     * long long用（こちらも x <= n^2 のときだけ正しい）
      */
     vector<pair<long long,long long>> fact(long long x) {
         vector<pair<long long,long long>> ps;

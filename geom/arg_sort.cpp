@@ -1,5 +1,10 @@
+#pragma once
 // GitHub Link
 // https://github.com/ritemosu/CP_Library/blob/main/geom/arg_sort.cpp
+
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
 
 /**
  * 偏角ソートをするためのベクトル構造体です。
@@ -21,7 +26,7 @@ struct P {
      * コンストラクタで、今回は座標を受け取るだけ。
      * 必要になったらidxあってもいいかも
      */
-    P (ll x, ll y): x(x), y(y) {}
+    P (ll x, ll y): x(x), y(y), i(-1) {}
 
     /**
      * [0,180), [180, 360) の半分で区切ることで、逆時計回りに番号付することができるため、
@@ -41,7 +46,7 @@ struct P {
      * 偏角ソートをするときに必要
      * std::sortにあるやつを使うんだけど、その時のコンパレータ的な存在？
      */
-    bool operator< (P& a) {
+    bool operator< (const P& a) const {
         // それぞれの上半分と下半分が違う場合は、今のベクトルが[0,180)の方向を向いていたらこっちの方が先
         if (up() != a.up()) return up();
         // そうじゃない場合は外積が正の値かどうかを見るだけ

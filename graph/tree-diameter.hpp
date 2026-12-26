@@ -1,3 +1,4 @@
+#pragma once
 // GitHub Link
 // https://github.com/ritemosu/CP_Library/blob/main/graph/tree-diameter.hpp
 
@@ -5,9 +6,10 @@
 using namespace std;
 
 /**
- * 直径の長さと端点二つを返す
+ * 直径の長さと、直径を成すパスを返す
  * 
  * 返り値: {直径の辺数, 端点から端点までの頂点列}
+ * ord: 最も遠い頂点が複数あるとき、0なら番号最小、それ以外なら番号最大を端点に選ぶ
  */
 pair<int, vector<int>> tree_diameter(const vector<vector<int>>& g, int ord=0) {
 
@@ -45,6 +47,10 @@ pair<int, vector<int>> tree_diameter(const vector<vector<int>>& g, int ord=0) {
     return make_pair(da[b], path);
 }
 
+/**
+ * 重み付き版。返り値: {直径の長さ, 端点から端点までの頂点列}
+ * 辺の重みは0以上
+ */
 pair<long long, vector<int>> tree_diameter(const vector<vector<pair<int,long long>>>& g, int ord=0) {
 
     int n = g.size();

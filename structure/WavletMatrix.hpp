@@ -1,3 +1,10 @@
+#pragma once
+// GitHub Link
+// https://github.com/ritemosu/CP_Library/blob/main/structure/WavletMatrix.hpp
+
+#include <bits/stdc++.h>
+using namespace std;
+
 using u64 = uint64_t;
 
 struct BitVector {
@@ -34,7 +41,7 @@ struct WaveletMatrix {
         dat.resize(H);
         sums.resize(H+1);
         sums[H].resize(N+1);
-        rep(i,N) sums[H][i+1] = sums[H][i] + A[i];
+        for (int i=0; i<N; i++) sums[H][i+1] = sums[H][i] + A[i];
         vector<int> nxt(N);
         for (int h=H-1; h >= 0; --h) {
             BitVector bv(N);
@@ -48,7 +55,7 @@ struct WaveletMatrix {
                 else               nxt[p0++] = A[i];
             }
             swap(A,nxt);
-            rep(i,N) sums[h][i+1] = sums[h][i] + A[i];
+            for (int i=0; i<N; i++) sums[h][i+1] = sums[h][i] + A[i];
         }
     }
 
@@ -59,16 +66,19 @@ struct WaveletMatrix {
         return make_tuple(a0, b0, c0 + a1, c0 + b1);
     }
 
+    // [l, r) で k 番目 (0-indexed) に小さい値
     int kth_smallest(int l, int r, int k) {
         assert(0 <= l && l <= r && r <= N && 0 <= k && k < r - l);
         return kth_smallest_rec(H, l, r, k); 
     }
 
+    // [l, r) で k 番目 (0-indexed) に大きい値
     int kth_largest(int l, int r, int k) {
         assert(0 <= l && l <= r && r <= N && 0 <= k && k < r - l);
         return kth_smallest_rec(H, l, r, r-l-1-k);
     }
 
+    // [l, r) に含まれる x 未満の値の個数
     int count_less(int l, int r, int x) {
         assert(0 <= l && l <= r && r <= N);
         if (x >= (1LL << H)) return r - l;
@@ -76,18 +86,21 @@ struct WaveletMatrix {
         return count_rec(H, l, r, x);
     }
 
+    // [l, r) に含まれる upper 未満の最大値（なければ nullopt）
     optional<int> prev_value(int l, int r, int upper) {
         int c = count_less(l, r, upper);
         if (c == 0) return nullopt;
         return kth_smallest(l, r, c-1);
     }
 
+    // [l, r) に含まれる lower 以上の最小値（なければ nullopt）
     optional<int> next_value(int l, int r, int lower) {
         int c = count_less(l, r, lower);
         if (c == r - l) return nullopt;
         return kth_smallest(l,r,c);
     }
 
+    // [l, r) に含まれる lower 以上 upper 未満の値の個数
     int range_freq(int l, int r, int lower, int upper) {
         assert(0 <= l && l <= r && r <= N);
         return count_less(l,r,upper) - count_less(l,r,lower);
@@ -116,6 +129,7 @@ struct WaveletMatrix {
         }
     }
 
+    // [l, r) に含まれる k 未満の値の総和
     long long sum(int l, int r, int k) {
         if (k <= 0) return 0;
         if (k >= (1LL << H)) return sums[H][r] - sums[H][l];
